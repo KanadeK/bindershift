@@ -53,7 +53,7 @@ bindershift plan CARDS --config CONFIG --out DIRECTORY
 bindershift migrate CARDS --config CONFIG --from-layout LAYOUT --out DIRECTORY
 ```
 
-The output directory must not contain files. Validation and planning complete
+The output directory must not already exist. Validation and planning complete
 before any output is written.
 
 ## Layout rules
@@ -108,4 +108,3 @@ are not caught.
    example report, and example move list.
 6. A fresh environment installs the released wheel and executes both the help
    command and example plan.
-

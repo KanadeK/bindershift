@@ -23,5 +23,4 @@ uv run python scripts/verify.py
 - Do not add network access, catalog-specific fields, or speculative formats.
 - Keep JSON and CSV output stable and deterministic. A schema change requires
   a version change, tests, and a decision record.
-- Never overwrite a non-empty output directory.
-
+- Never overwrite an existing output path.

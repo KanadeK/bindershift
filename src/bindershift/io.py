@@ -1,10 +1,11 @@
 import csv
 import io
+import json
 import tomllib
 from pathlib import Path
 from typing import Any, NoReturn, cast
 
-from bindershift.models import BinderConfig, Card, CardStatus
+from bindershift.models import BinderConfig, Card, CardStatus, PriorItem, PriorLayout
 
 COLLECTION_HEADER = ["id", "title", "section", "rank", "status"]
 MAX_CAPACITY = 2_000
@@ -144,3 +145,73 @@ def load_cards(path: Path) -> tuple[Card, ...]:
             _fail(f"collection section must be contiguous after rank sorting: {item.section}")
         current_section = item.section
     return tuple(cards)
+
+
+def load_prior_layout(path: Path) -> PriorLayout:
+    text = _read_text(path, encoding="utf-8")
+    try:
+        value = json.loads(text)
+    except json.JSONDecodeError as error:
+        raise InputError(f"invalid JSON in {path}: {error.msg}") from None
+    if not isinstance(value, dict):
+        _fail("prior layout must be a JSON object")
+    data = cast(dict[str, Any], value)
+    if data.get("schema_version") != 1 or type(data.get("schema_version")) is not int:
+        _fail("prior layout schema_version must be 1")
+    _check_keys(data, {"schema_version", "title", "geometry", "metrics", "pockets"}, "layout")
+
+    geometry_value = data["geometry"]
+    if not isinstance(geometry_value, dict):
+        _fail("prior layout geometry must be an object")
+    geometry = cast(dict[str, Any], geometry_value)
+    _check_keys(geometry, {"rows", "columns", "pages", "capacity"}, "geometry")
+    rows = _positive_int(geometry, "rows", "geometry")
+    columns = _positive_int(geometry, "columns", "geometry")
+    pages = _positive_int(geometry, "pages", "geometry")
+    capacity = rows * columns * pages
+    if geometry["capacity"] != capacity or type(geometry["capacity"]) is not int:
+        _fail("prior layout geometry capacity is inconsistent")
+
+    pockets_value = data["pockets"]
+    if not isinstance(pockets_value, list) or len(pockets_value) != capacity:
+        _fail(f"prior layout pockets must contain exactly {capacity} entries")
+
+    items: list[PriorItem] = []
+    ids: set[str] = set()
+    for expected_slot, pocket_value in enumerate(pockets_value, start=1):
+        if not isinstance(pocket_value, dict):
+            _fail(f"prior layout pocket {expected_slot} must be an object")
+        pocket = cast(dict[str, Any], pocket_value)
+        if pocket.get("slot") != expected_slot or type(pocket.get("slot")) is not int:
+            _fail(f"prior layout pocket sequence is invalid at slot {expected_slot}")
+        kind = pocket.get("kind")
+        if kind in {"reserved", "empty"}:
+            _check_keys(pocket, {"slot", "kind"}, f"pocket {expected_slot}")
+            continue
+        if kind not in {"card", "placeholder"}:
+            _fail(f"prior layout pocket {expected_slot} has invalid kind")
+        _check_keys(pocket, {"slot", "kind", "card"}, f"pocket {expected_slot}")
+        card_value = pocket["card"]
+        if not isinstance(card_value, dict):
+            _fail(f"prior layout pocket {expected_slot} card must be an object")
+        card = cast(dict[str, Any], card_value)
+        _check_keys(card, {"id", "title", "section", "rank"}, f"pocket {expected_slot} card")
+        for key in ("id", "title", "section"):
+            if not isinstance(card[key], str) or not card[key].strip():
+                _fail(f"prior layout pocket {expected_slot} card {key} is invalid")
+        if type(card["rank"]) is not int or card["rank"] <= 0:
+            _fail(f"prior layout pocket {expected_slot} card rank is invalid")
+        card_id = cast(str, card["id"]).strip()
+        if card_id in ids:
+            _fail(f"prior layout has duplicate card id: {card_id}")
+        ids.add(card_id)
+        items.append(
+            PriorItem(
+                id=card_id,
+                title=cast(str, card["title"]).strip(),
+                status="owned" if kind == "card" else "missing",
+                slot=expected_slot,
+            )
+        )
+
+    return PriorLayout(rows=rows, columns=columns, pages=pages, items=tuple(items))

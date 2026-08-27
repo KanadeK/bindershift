@@ -5,8 +5,8 @@
 - [x] Define v0.1 scope, objective, failure semantics, and acceptance gates.
 - [x] Initialize isolated local repository.
 - [x] Commit foundation.
-- [ ] Add failing tests for parsing, layout, migration, CLI, and escaping.
-- [ ] Implement the tested core and outputs.
+- [x] Add failing tests for parsing, layout, migration, CLI, and escaping.
+- [x] Implement the tested core and outputs.
 - [ ] Add and regenerate deterministic examples.
 - [ ] Add verification script, documentation, CI, and Release workflow.
 - [ ] Pass local release verification from a clean checkout.

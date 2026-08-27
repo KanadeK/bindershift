@@ -31,6 +31,7 @@ def slots_by_id(plan: LayoutPlan) -> dict[str, int]:
 
 
 def test_balanced_positions_are_stable() -> None:
+    assert balanced_positions(item_count=0, block_size=3) == ()
     assert balanced_positions(item_count=2, block_size=4) == (2, 3)
     assert balanced_positions(item_count=3, block_size=5) == (2, 3, 5)
     assert balanced_positions(item_count=4, block_size=4) == (1, 2, 3, 4)

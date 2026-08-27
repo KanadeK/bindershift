@@ -66,6 +66,18 @@ c,Charlie,First,2,owned
             "owned or missing",
         ),
         (
+            "id,title,section,rank,status\na,Alpha,A,0,owned\n",
+            "positive integer",
+        ),
+        (
+            "id,title,section,rank,status\na,,A,1,owned\n",
+            "title must not be empty",
+        ),
+        (
+            "id,title,section,rank,status\na,Alpha,A,1,owned,extra\n",
+            "wrong number of columns",
+        ),
+        (
             "id,title,section,rank,status\na,Alpha,A,1,owned\nb,Beta,B,2,owned\nc,Again,A,3,owned\n",
             "contiguous",
         ),
@@ -137,6 +149,43 @@ pages = 1
 reserve_after_section = 0
 """,
             "unknown key",
+        ),
+        ("schema_version =", "invalid TOML"),
+        (
+            """
+schema_version = 1
+title = "  "
+[binder]
+rows = 3
+columns = 3
+pages = 1
+[policy]
+reserve_after_section = 0
+""",
+            "non-empty string",
+        ),
+        (
+            """
+schema_version = 1
+title = "X"
+binder = 3
+[policy]
+reserve_after_section = 0
+""",
+            "TOML table",
+        ),
+        (
+            """
+schema_version = 1
+title = "X"
+[binder]
+rows = 3
+columns = 3
+pages = 1
+[policy]
+reserve_after_section = -1
+""",
+            "non-negative integer",
         ),
     ],
 )
