@@ -9,7 +9,7 @@
 - [x] Implement the tested core and outputs.
 - [x] Add and regenerate deterministic examples.
 - [x] Add verification script, documentation, CI, and Release workflow.
-- [ ] Pass local release verification from a clean checkout.
+- [x] Pass local release verification from a clean checkout.
 - [ ] Publish repository, tag, Release, and assets.
 - [ ] Verify released-wheel installation and remote metadata.
 - [ ] Send Gmail delivery notification.
