@@ -1,0 +1,23 @@
+id,title,section,rank,status
+dawn-001,Aurora Seed,Dawn Cycle,10,owned
+dawn-002,First Horizon,Dawn Cycle,20,owned
+dawn-002b,Morning Parallax,Dawn Cycle,25,owned
+dawn-003,Sunward Courier,Dawn Cycle,30,missing
+dawn-005,Corona Garden,Dawn Cycle,50,owned
+dawn-005b,Helios Nursery,Dawn Cycle,55,missing
+dawn-006,Daybreak Relay,Dawn Cycle,60,missing
+orbit-001,Blue Periapsis,Deep Orbit,100,owned
+orbit-002,Silent Ellipse,Deep Orbit,110,owned
+orbit-003,Gravity Lantern,Deep Orbit,120,owned
+orbit-004,Long Apogee,Deep Orbit,130,owned
+orbit-004b,Resonant Slingshot,Deep Orbit,135,owned
+orbit-005,Night Vector,Deep Orbit,140,owned
+orbit-006,Kepler's Wake,Deep Orbit,150,missing
+signal-001,Redshift Message,Far Signals,200,owned
+signal-002,Pulsar Alphabet,Far Signals,210,missing
+signal-002b,Magnetar Chorus,Far Signals,215,owned
+signal-003,Listening Array,Far Signals,220,owned
+signal-004,Quiet Beacon,Far Signals,230,owned
+signal-004b,Interstellar Reply,Far Signals,235,missing
+signal-005,Last Transmission,Far Signals,240,missing
+

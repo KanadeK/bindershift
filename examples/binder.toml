@@ -1,0 +1,11 @@
+schema_version = 1
+title = "Celestial Field Archive"
+
+[binder]
+rows = 3
+columns = 3
+pages = 4
+
+[policy]
+reserve_after_section = 2
+

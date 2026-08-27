@@ -7,7 +7,7 @@
 - [x] Commit foundation.
 - [x] Add failing tests for parsing, layout, migration, CLI, and escaping.
 - [x] Implement the tested core and outputs.
-- [ ] Add and regenerate deterministic examples.
+- [x] Add and regenerate deterministic examples.
 - [ ] Add verification script, documentation, CI, and Release workflow.
 - [ ] Pass local release verification from a clean checkout.
 - [ ] Publish repository, tag, Release, and assets.

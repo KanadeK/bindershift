@@ -1,0 +1,16 @@
+action,card_id,title,from_pocket,to_pocket
+remove,dawn-004,Amber Transit,5,
+stage,orbit-001,Blue Periapsis,9,
+stage,orbit-005,Night Vector,14,
+stage,signal-001,Redshift Message,17,
+stage,signal-003,Listening Array,20,
+stage,signal-004,Quiet Beacon,21,
+place,dawn-002b,Morning Parallax,,4
+place,orbit-001,Blue Periapsis,,10
+place,orbit-003,Gravity Lantern,,12
+place,orbit-004b,Resonant Slingshot,,14
+place,orbit-005,Night Vector,,15
+place,signal-001,Redshift Message,,19
+place,signal-002b,Magnetar Chorus,,21
+place,signal-003,Listening Array,,22
+place,signal-004,Quiet Beacon,,23

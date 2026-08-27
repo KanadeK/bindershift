@@ -1,0 +1,12 @@
+action,card_id,title,from_pocket,to_pocket
+place,dawn-001,Aurora Seed,,1
+place,dawn-002,First Horizon,,3
+place,dawn-004,Amber Transit,,5
+place,dawn-005,Corona Garden,,6
+place,orbit-001,Blue Periapsis,,9
+place,orbit-002,Silent Ellipse,,11
+place,orbit-004,Long Apogee,,13
+place,orbit-005,Night Vector,,14
+place,signal-001,Redshift Message,,17
+place,signal-003,Listening Array,,20
+place,signal-004,Quiet Beacon,,21

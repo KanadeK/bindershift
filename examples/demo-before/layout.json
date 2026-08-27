@@ -1,0 +1,265 @@
+{
+  "schema_version": 1,
+  "title": "Celestial Field Archive",
+  "geometry": {
+    "rows": 3,
+    "columns": 3,
+    "pages": 4,
+    "capacity": 36
+  },
+  "metrics": {
+    "relocations": 0,
+    "distance": 0,
+    "balance_deviation": 0,
+    "insertions": 11,
+    "removals": 0
+  },
+  "pockets": [
+    {
+      "slot": 1,
+      "kind": "card",
+      "card": {
+        "id": "dawn-001",
+        "title": "Aurora Seed",
+        "section": "Dawn Cycle",
+        "rank": 10
+      }
+    },
+    {
+      "slot": 2,
+      "kind": "reserved"
+    },
+    {
+      "slot": 3,
+      "kind": "card",
+      "card": {
+        "id": "dawn-002",
+        "title": "First Horizon",
+        "section": "Dawn Cycle",
+        "rank": 20
+      }
+    },
+    {
+      "slot": 4,
+      "kind": "placeholder",
+      "card": {
+        "id": "dawn-003",
+        "title": "Sunward Courier",
+        "section": "Dawn Cycle",
+        "rank": 30
+      }
+    },
+    {
+      "slot": 5,
+      "kind": "card",
+      "card": {
+        "id": "dawn-004",
+        "title": "Amber Transit",
+        "section": "Dawn Cycle",
+        "rank": 40
+      }
+    },
+    {
+      "slot": 6,
+      "kind": "card",
+      "card": {
+        "id": "dawn-005",
+        "title": "Corona Garden",
+        "section": "Dawn Cycle",
+        "rank": 50
+      }
+    },
+    {
+      "slot": 7,
+      "kind": "reserved"
+    },
+    {
+      "slot": 8,
+      "kind": "placeholder",
+      "card": {
+        "id": "dawn-006",
+        "title": "Daybreak Relay",
+        "section": "Dawn Cycle",
+        "rank": 60
+      }
+    },
+    {
+      "slot": 9,
+      "kind": "card",
+      "card": {
+        "id": "orbit-001",
+        "title": "Blue Periapsis",
+        "section": "Deep Orbit",
+        "rank": 100
+      }
+    },
+    {
+      "slot": 10,
+      "kind": "reserved"
+    },
+    {
+      "slot": 11,
+      "kind": "card",
+      "card": {
+        "id": "orbit-002",
+        "title": "Silent Ellipse",
+        "section": "Deep Orbit",
+        "rank": 110
+      }
+    },
+    {
+      "slot": 12,
+      "kind": "placeholder",
+      "card": {
+        "id": "orbit-003",
+        "title": "Gravity Lantern",
+        "section": "Deep Orbit",
+        "rank": 120
+      }
+    },
+    {
+      "slot": 13,
+      "kind": "card",
+      "card": {
+        "id": "orbit-004",
+        "title": "Long Apogee",
+        "section": "Deep Orbit",
+        "rank": 130
+      }
+    },
+    {
+      "slot": 14,
+      "kind": "card",
+      "card": {
+        "id": "orbit-005",
+        "title": "Night Vector",
+        "section": "Deep Orbit",
+        "rank": 140
+      }
+    },
+    {
+      "slot": 15,
+      "kind": "reserved"
+    },
+    {
+      "slot": 16,
+      "kind": "placeholder",
+      "card": {
+        "id": "orbit-006",
+        "title": "Kepler's Wake",
+        "section": "Deep Orbit",
+        "rank": 150
+      }
+    },
+    {
+      "slot": 17,
+      "kind": "card",
+      "card": {
+        "id": "signal-001",
+        "title": "Redshift Message",
+        "section": "Far Signals",
+        "rank": 200
+      }
+    },
+    {
+      "slot": 18,
+      "kind": "reserved"
+    },
+    {
+      "slot": 19,
+      "kind": "placeholder",
+      "card": {
+        "id": "signal-002",
+        "title": "Pulsar Alphabet",
+        "section": "Far Signals",
+        "rank": 210
+      }
+    },
+    {
+      "slot": 20,
+      "kind": "card",
+      "card": {
+        "id": "signal-003",
+        "title": "Listening Array",
+        "section": "Far Signals",
+        "rank": 220
+      }
+    },
+    {
+      "slot": 21,
+      "kind": "card",
+      "card": {
+        "id": "signal-004",
+        "title": "Quiet Beacon",
+        "section": "Far Signals",
+        "rank": 230
+      }
+    },
+    {
+      "slot": 22,
+      "kind": "reserved"
+    },
+    {
+      "slot": 23,
+      "kind": "placeholder",
+      "card": {
+        "id": "signal-005",
+        "title": "Last Transmission",
+        "section": "Far Signals",
+        "rank": 240
+      }
+    },
+    {
+      "slot": 24,
+      "kind": "empty"
+    },
+    {
+      "slot": 25,
+      "kind": "empty"
+    },
+    {
+      "slot": 26,
+      "kind": "empty"
+    },
+    {
+      "slot": 27,
+      "kind": "empty"
+    },
+    {
+      "slot": 28,
+      "kind": "empty"
+    },
+    {
+      "slot": 29,
+      "kind": "empty"
+    },
+    {
+      "slot": 30,
+      "kind": "empty"
+    },
+    {
+      "slot": 31,
+      "kind": "empty"
+    },
+    {
+      "slot": 32,
+      "kind": "empty"
+    },
+    {
+      "slot": 33,
+      "kind": "empty"
+    },
+    {
+      "slot": 34,
+      "kind": "empty"
+    },
+    {
+      "slot": 35,
+      "kind": "empty"
+    },
+    {
+      "slot": 36,
+      "kind": "empty"
+    }
+  ]
+}
