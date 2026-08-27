@@ -24,6 +24,8 @@ def _read_text(path: Path, *, encoding: str) -> str:
         return path.read_text(encoding=encoding)
     except OSError as error:
         raise InputError(f"cannot read {path}: {error.strerror or error}") from None
+    except UnicodeError as error:
+        raise InputError(f"cannot decode {path} as {encoding}: {error}") from None
 
 
 def _check_keys(table: dict[str, Any], allowed: set[str], context: str) -> None:
@@ -91,7 +93,7 @@ def load_config(path: Path) -> BinderConfig:
 def load_cards(path: Path) -> tuple[Card, ...]:
     text = _read_text(path, encoding="utf-8-sig")
     try:
-        reader = csv.DictReader(io.StringIO(text, newline=""))
+        reader = csv.DictReader(io.StringIO(text, newline=""), strict=True)
         if reader.fieldnames != COLLECTION_HEADER:
             _fail(f"collection header must be exactly {','.join(COLLECTION_HEADER)}")
 
@@ -109,7 +111,7 @@ def load_cards(path: Path) -> tuple[Card, ...]:
                 rank = int(values["rank"])
             except ValueError:
                 _fail(f"collection row {line_number} rank must be a positive integer")
-            if rank <= 0 or str(rank) != values["rank"]:
+            if rank <= 0:
                 _fail(f"collection row {line_number} rank must be a positive integer")
             if values["status"] not in {"owned", "missing"}:
                 _fail(f"collection row {line_number} status must be owned or missing")

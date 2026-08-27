@@ -6,6 +6,7 @@ from typing import Any
 
 import pytest
 
+from bindershift import __version__
 from bindershift.cli import run
 from bindershift.io import InputError, load_prior_layout
 
@@ -82,6 +83,36 @@ c,Charlie,Finale,3,owned
         ("place", "a"),
         ("place", "c"),
     ]
+
+
+def test_csv_checklist_neutralizes_spreadsheet_formulas(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    config = write_config(tmp_path / "binder.toml")
+    cards = write(
+        tmp_path / "cards.csv",
+        "id,title,section,rank,status\n@card,=HYPERLINK(1),Set,1,owned\n",
+    )
+    output = tmp_path / "result"
+
+    assert run(["plan", str(cards), "--config", str(config), "--out", str(output)]) == 0
+    capsys.readouterr()
+
+    with (output / "moves.csv").open(encoding="utf-8", newline="") as stream:
+        move = next(csv.DictReader(stream))
+    assert move["card_id"] == "'@card"
+    assert move["title"] == "'=HYPERLINK(1)"
+    document = json.loads((output / "layout.json").read_text(encoding="utf-8"))
+    pocket = next(item for item in document["pockets"] if "card" in item)
+    assert pocket["card"]["id"] == "@card"
+
+
+def test_version_flag(capsys: pytest.CaptureFixture[str]) -> None:
+    with pytest.raises(SystemExit) as exit_info:
+        run(["--version"])
+
+    assert exit_info.value.code == 0
+    assert capsys.readouterr().out == f"bindershift {__version__}\n"
 
 
 def test_migrate_cli_uses_prior_layout(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:

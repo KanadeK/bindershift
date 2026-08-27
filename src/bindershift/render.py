@@ -41,6 +41,12 @@ def render_json(plan: LayoutPlan) -> str:
     return json.dumps(layout_document(plan), ensure_ascii=False, indent=2) + "\n"
 
 
+def _spreadsheet_safe(value: str) -> str:
+    if value.startswith(("=", "+", "-", "@", "\t", "\r")):
+        return f"'{value}"
+    return value
+
+
 def render_moves_csv(plan: LayoutPlan) -> str:
     stream = io.StringIO(newline="")
     writer = csv.writer(stream, lineterminator="\n")
@@ -49,8 +55,8 @@ def render_moves_csv(plan: LayoutPlan) -> str:
         writer.writerow(
             [
                 move.action,
-                move.card_id,
-                move.title,
+                _spreadsheet_safe(move.card_id),
+                _spreadsheet_safe(move.title),
                 move.from_slot if move.from_slot is not None else "",
                 move.to_slot if move.to_slot is not None else "",
             ]

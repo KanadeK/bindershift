@@ -31,7 +31,7 @@ reserve_after_section = 2
         """id,title,section,rank,status
 b,Beta,Second,3,missing
 a,Alpha,First,1,owned
-c,Charlie,First,2,owned
+c,Charlie,First,02,owned
 """,
     )
 
@@ -76,6 +76,10 @@ c,Charlie,First,2,owned
         (
             "id,title,section,rank,status\na,Alpha,A,1,owned,extra\n",
             "wrong number of columns",
+        ),
+        (
+            'id,title,section,rank,status\na,"Alpha,A,1,owned\n',
+            "invalid CSV",
         ),
         (
             "id,title,section,rank,status\na,Alpha,A,1,owned\nb,Beta,B,2,owned\nc,Again,A,3,owned\n",
@@ -199,3 +203,11 @@ def test_reject_invalid_config(tmp_path: Path, toml_text: str, message: str) -> 
 def test_missing_input_is_a_user_error(tmp_path: Path) -> None:
     with pytest.raises(InputError, match="cannot read"):
         load_cards(tmp_path / "absent.csv")
+
+
+def test_non_utf8_input_is_a_user_error(tmp_path: Path) -> None:
+    path = tmp_path / "cards.csv"
+    path.write_bytes(b"\xff\xfe\x00")
+
+    with pytest.raises(InputError, match="cannot decode"):
+        load_cards(path)

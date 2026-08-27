@@ -3,6 +3,7 @@ import sys
 from collections.abc import Sequence
 from pathlib import Path
 
+from bindershift import __version__
 from bindershift.io import InputError, load_cards, load_config, load_prior_layout
 from bindershift.planner import plan_fresh, plan_migration
 from bindershift.render import write_plan
@@ -13,6 +14,7 @@ def _parser() -> argparse.ArgumentParser:
         prog="bindershift",
         description="Plan ordered card binders with deliberate gaps and minimal relocations.",
     )
+    parser.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
     subparsers = parser.add_subparsers(dest="command", required=True)
 
     plan = subparsers.add_parser("plan", help="create a balanced layout from scratch")

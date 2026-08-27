@@ -80,7 +80,9 @@ Pocket numbers are one-based in all user-facing outputs.
 - `layout.json`: stable schema version, input summary, geometry, metrics, and
   one entry for every occupied or reserved pocket.
 - `moves.csv`: action, card ID, title, from pocket, and to pocket. Actions are
-  `remove`, `stage`, and `place`.
+  `remove`, `stage`, and `place`. User text beginning with a spreadsheet formula
+  marker is prefixed with an apostrophe in this CSV only; JSON retains the exact
+  source value.
 - `report.html`: self-contained printable page grid, summary, and checklist.
 
 The move checklist deliberately uses a staging tray: remove retired cards,

@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title desc">
+  <title id="title">BinderShift example layout</title>
+  <desc id="desc">A visual summary of the Celestial Field Archive migration: five cards relocated, four inserted, and one removed, alongside a three by three binder page.</desc>
+  <rect width="1200" height="630" rx="28" fill="#1d2330"/>
+  <circle cx="106" cy="94" r="58" fill="#6d49a8" opacity=".42"/>
+  <circle cx="1150" cy="560" r="110" fill="#d8b85b" opacity=".18"/>
+  <g font-family="Segoe UI, system-ui, sans-serif">
+    <text x="70" y="100" fill="#d7c8f1" font-size="22" font-weight="700" letter-spacing="4">BINDERSHIFT</text>
+    <text x="70" y="170" fill="#ffffff" font-size="52" font-weight="800">Keep the order.</text>
+    <text x="70" y="226" fill="#ffffff" font-size="52" font-weight="800">Move fewer cards.</text>
+    <text x="70" y="277" fill="#aeb6c7" font-size="21">Exact offline planning for physical card binders.</text>
+
+    <g transform="translate(70 330)">
+      <rect width="160" height="74" rx="20" fill="#6d49a8"/>
+      <text x="22" y="32" fill="#ffffff" font-size="28" font-weight="800">5</text>
+      <text x="22" y="56" fill="#e9ddfb" font-size="15">relocated</text>
+      <rect x="176" width="160" height="74" rx="20" fill="#254f59"/>
+      <text x="198" y="32" fill="#ffffff" font-size="28" font-weight="800">4</text>
+      <text x="198" y="56" fill="#d4eff0" font-size="15">inserted</text>
+      <rect x="352" width="160" height="74" rx="20" fill="#6b403f"/>
+      <text x="374" y="32" fill="#ffffff" font-size="28" font-weight="800">1</text>
+      <text x="374" y="56" fill="#f2dddd" font-size="15">removed</text>
+    </g>
+
+    <text x="70" y="485" fill="#ffffff" font-size="20" font-weight="700">Celestial Field Archive</text>
+    <text x="70" y="518" fill="#aeb6c7" font-size="17">21 ordered entries · 36 pockets · 3 sections</text>
+    <text x="70" y="575" fill="#d7c8f1" font-size="17">JSON  ·  CSV checklist  ·  printable HTML</text>
+
+    <g transform="translate(655 63)">
+      <rect width="470" height="505" rx="24" fill="#f6f2e9"/>
+      <text x="30" y="48" fill="#1d2330" font-size="18" font-weight="800" letter-spacing="2">PAGE 1</text>
+      <g transform="translate(28 72)">
+        <g fill="#ffffff" stroke="#1d2330" stroke-width="3">
+          <rect width="130" height="125" rx="15"/>
+          <rect x="142" width="130" height="125" rx="15" fill="#eee8f7" stroke="#c4b1df"/>
+          <rect x="284" width="130" height="125" rx="15"/>
+          <rect y="137" width="130" height="125" rx="15"/>
+          <rect x="142" y="137" width="130" height="125" rx="15" fill="#fff8da" stroke="#b49a47" stroke-dasharray="8 6"/>
+          <rect x="284" y="137" width="130" height="125" rx="15"/>
+          <rect y="274" width="130" height="125" rx="15" fill="#fff8da" stroke="#b49a47" stroke-dasharray="8 6"/>
+          <rect x="142" y="274" width="130" height="125" rx="15" fill="#fff8da" stroke="#b49a47" stroke-dasharray="8 6"/>
+          <rect x="284" y="274" width="130" height="125" rx="15" fill="#eee8f7" stroke="#c4b1df"/>
+        </g>
+        <g fill="#687083" font-size="12">
+          <text x="10" y="19">#1</text><text x="152" y="19">#2</text><text x="294" y="19">#3</text>
+          <text x="10" y="156">#4</text><text x="152" y="156">#5</text><text x="294" y="156">#6</text>
+          <text x="10" y="293">#7</text><text x="152" y="293">#8</text><text x="294" y="293">#9</text>
+        </g>
+        <g fill="#1d2330" font-size="14" font-weight="700">
+          <text x="12" y="66">Aurora Seed</text>
+          <text x="296" y="66">First Horizon</text>
+          <text x="12" y="203">Morning</text><text x="12" y="222">Parallax</text>
+          <text x="296" y="203">Corona Garden</text>
+        </g>
+        <g fill="#6d49a8" font-size="13" font-weight="700">
+          <text x="163" y="69">RESERVED</text><text x="305" y="343">RESERVED</text>
+        </g>
+        <g fill="#8a7023" font-size="13" font-weight="700">
+          <text x="164" y="207">MISSING</text><text x="22" y="344">MISSING</text><text x="164" y="344">MISSING</text>
+        </g>
+      </g>
+      <text x="30" y="492" fill="#687083" font-size="14">Actual v0.1.0 example metrics and first-page contents</text>
+    </g>
+  </g>
+</svg>

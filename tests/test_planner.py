@@ -130,6 +130,48 @@ def test_migration_cost_matches_exhaustive_oracle() -> None:
     ) == oracle
 
 
+def test_migration_matches_exhaustive_oracle_across_small_binders() -> None:
+    for item_count, block_size in ((2, 4), (3, 5), (4, 6)):
+        cards = tuple(card(chr(97 + index), index + 1) for index in range(item_count))
+        ideals = balanced_positions(item_count=item_count, block_size=block_size)
+        for old_positions in combinations(range(1, block_size + 1), item_count):
+            old = dict(zip((item.id for item in cards), old_positions, strict=True))
+            prior = PriorLayout(
+                rows=1,
+                columns=1,
+                pages=block_size,
+                items=tuple(
+                    PriorItem(id=item.id, title=item.title, status="owned", slot=old[item.id])
+                    for item in cards
+                ),
+            )
+            oracle = min(
+                (
+                    sum(slot != old[item.id] for item, slot in zip(cards, candidate, strict=True)),
+                    sum(
+                        abs(slot - old[item.id])
+                        for item, slot in zip(cards, candidate, strict=True)
+                    ),
+                    sum(abs(slot - ideal) for slot, ideal in zip(candidate, ideals, strict=True)),
+                    candidate,
+                )
+                for candidate in combinations(range(1, block_size + 1), item_count)
+            )
+
+            plan = plan_migration(
+                cards,
+                config(pages=block_size, reserve=block_size - item_count),
+                prior,
+            )
+            positions = tuple(slots_by_id(plan)[item.id] for item in cards)
+            assert (
+                plan.metrics.relocations,
+                plan.metrics.distance,
+                plan.metrics.balance_deviation,
+                positions,
+            ) == oracle
+
+
 def test_migration_removes_retired_and_stages_moved_cards() -> None:
     cards = (card("a", 1), card("b", 2, status="missing"))
     prior = PriorLayout(
