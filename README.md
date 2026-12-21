@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/KanadeK/bindershift/actions/workflows/ci.yml/badge.svg)](https://github.com/KanadeK/bindershift/actions/workflows/ci.yml)
 [![GitHub release](https://img.shields.io/github/v/release/KanadeK/bindershift)](https://github.com/KanadeK/bindershift/releases/latest)
-[![License: MIT](https://img.shields.io/badge/license-MIT-6d49a8.svg)](LICENSE)
+[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](LICENSE)
 [![GitHub stars](https://img.shields.io/github/stars/KanadeK/bindershift?style=flat)](https://github.com/KanadeK/bindershift/stargazers)
 
 **Keep your card order. Move fewer cards.**
@@ -150,4 +150,4 @@ The exact solver is bounded to 2,000 pockets. Runtime is dependency-free.
 The [idea validation record](docs/idea-validation.md) lists adjacent projects,
 rejected concepts, search limitations, and the differentiation claim.
 
-BinderShift is available under the [MIT License](LICENSE).
+BinderShift is available under the [MITNC-1.0](LICENSE).
